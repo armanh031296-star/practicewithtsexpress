@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                // современный JS
+    "module": "CommonJS",              // важно для require
+    "rootDir": "./src",                // исходники TS
+    "outDir": "./dist",                // куда компилируем
+    "esModuleInterop": true,           // чтобы import fs from 'fs' работал
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,                     // строгая типизация
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "noImplicitAny": true,
+    "types": ["node"]                   // <--- важно, чтобы TS видел Node
+  },
+  "include": ["src/**/*"]
+}

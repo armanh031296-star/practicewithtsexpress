@@ -1,0 +1,27 @@
+{
+  "name": "expressts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "types": ["node"],
+  "scripts": {
+    "dev": "nodemon --watch src --exec ts-node src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "joi": "^18.1.1"
+  }
+}

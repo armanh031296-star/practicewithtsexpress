@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=title%></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="profilepage">
+
+    
+<div class="userPage">
+
+     <%if(user){ %>
+       <p><%=user.firsName%></p>
+       <p><%=user.email%></p>
+       <p><%=user.id%></p>
+       <button id="logout" data-id="<%=user.id%>">logout</button>
+        
+
+
+        <%}%>
+
+</div>
+
+
+<div class="createTodo">
+
+    <form action="/auth/todos" method="post">
+
+        <input type="text" name="title">
+        <input type="text" name="userID" value="<%=user.id %>" style="display: none;">
+        <input type="text" name="postID" value="<%=new Date().getTime()%>" style="display: none;">
+        <input type="text" name="created" value="<%= new Date().toLocaleString()%>" style="display: none;">
+        
+        <button>add Todo</button>
+    </form>
+
+</div>
+
+<div class="todos-box">
+    <input type="text" id="search">
+
+    <% if(todos) { %>
+
+        <% todos.forEach((elm)=>{ %>
+            <div data-id="<%=elm.postID%>">
+            <p id="title-<%=elm.postID%>"-><%=elm.title %></p>
+            <p><%=elm.created %></p>
+            <p><%=elm.postID %></p>
+
+            <form action="" class="forms-edit"  id="editbox-<%=elm.postID%>" data-id="<%=elm.postID%>" style="display: none;">
+                <input type="text" value="<%=elm.title%>" class="edit-input">
+                <button class="edit-send" data-id="<%=elm.postID%>">send</button>
+                
+
+            </form> 
+
+            <div class="btns">
+                <button class="editbtn" data-id="<%=elm.postID %>">edit</button>
+                <button class="deletebtn" data-id="<%=elm.postID %>">delete</button>
+            </div>
+            </div>
+
+
+
+       <% }) %>
+
+
+     <% } %>
+
+</div>
+   
+        </div>
+
+        <script>
+            const deletebtn = document.querySelectorAll(".deletebtn")
+
+            deletebtn.forEach((btn)=>{
+                btn.addEventListener("click",(e)=>{
+                    const postID = e.target.dataset.id
+
+
+                    fetch(`http://localhost:3000/auth/todos/${postID}`,{
+                        method:"DELETE"
+                    }).then(res=>{
+                        if(res.ok){
+                            window.location.reload()
+                        }
+                    }).catch(err=>console.log(err))
+
+
+                })
+            })
+
+            const search = document.getElementById("search")
+            const todos = document.querySelectorAll(".todos-box>div")
+         
+            search.addEventListener("input",(e)=>{
+                const value = e.target.value.toLowerCase()
+                
+                 todos.forEach((todo)=>{
+                  
+                    const title = todo.firstElementChild.textContent.toLowerCase()
+
+                    if(title.includes(value)){
+                        todo.style="display:block"
+                    }
+                    else{
+                        todo.style="display:none"
+                    }
+                 })
+            })
+
+
+
+
+            const edit = document.querySelectorAll(".editbtn")
+
+            edit.forEach((btn)=>{
+                btn.addEventListener("click",(e)=>{
+                 const postID= e.target.dataset.id
+                 document.getElementById(`title-${postID}`).style="display:none"
+                 document.getElementById(`editbox-${postID}`).style="display:block"
+
+
+                })
+            })
+
+            
+
+            const formsedit = document.querySelectorAll(".forms-edit")
+
+            formsedit.forEach((form)=>{
+                form.addEventListener("submit",(e)=>{
+                    e.preventDefault()
+                    const postID = e.target.dataset.id
+
+                    const title = e.target.firstElementChild.value
+
+                    fetch(`http://localhost:3000/auth/todos/${postID}`,{
+                        method:"PUT",
+                        headers:{
+                            "content-type":"application/json"
+                        },
+                        body:JSON.stringify({
+                          title,
+                          updated: new Date().toLocaleString()
+                        })
+                    }).then(res=>{
+                        if(res.ok){
+                            window.location.reload()
+                        }
+                    }).catch(err=>console.log(err))
+                })
+            })
+
+
+            const logout = document.getElementById("logout")
+
+            logout.addEventListener("click",(e)=>{
+                const id = e.target.dataset.id
+                console.log(id)
+
+                fetch(`http://localhost:3000/auth/logout/${id}`,{
+                    method:"DELETE"
+                }).then(res=>{
+                    if(res.ok){
+                        window.location.href="/"
+                    }
+                }).catch(err=>console.log(err))
+            })
+
+</script>
+    
+</body>
+</html>
